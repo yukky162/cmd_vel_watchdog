@@ -39,19 +39,19 @@ $ source install/setup.bash
 ### 起動
 
 ```bash
-$ros2 launch cmd_vel_watchdog watchdog.launch.py
+$ ros2 launch cmd_vel_watchdog watchdog.launch.py
 ```
 
 パラメータを上書きして起動する例です。
 
 ```bash
-$ros2 launch cmd_vel_watchdog watchdog.launch.py timeout_sec:=1.0 max_accel_linear:=1.0
+$ ros2 launch cmd_vel_watchdog watchdog.launch.py timeout_sec:=1.0 max_accel_linear:=1.0
 ```
 
 ノード単体で起動することもできます。
 
 ```bash
-$ros2 run cmd_vel_watchdog watchdog
+$ ros2 run cmd_vel_watchdog watchdog
 ```
 
 ### トピック
@@ -74,10 +74,10 @@ $ros2 run cmd_vel_watchdog watchdog
 ### 動作確認例
 
 ```bash
-$source /opt/ros/jazzy/setup.bash
-$source ~/ros2_ws/install/setup.bash
-$ros2 topic pub --once /cmd_vel geometry_msgs/msg/Twist "{linear: {x: 0.5}}"
-$ros2 topic echo /watchdog_active --once
+$ source /opt/ros/jazzy/setup.bash
+$ source ~/ros2_ws/install/setup.bash
+$ ros2 topic pub --once /cmd_vel geometry_msgs/msg/Twist "{linear: {x: 0.5}}"
+$ ros2 topic echo /watchdog_active --once
 ```
 
 出力例（指令途絶時）:
@@ -89,7 +89,7 @@ data: true
 ## テスト
 
 ```bash
-$bash -xv ~/ros2_ws/src/cmd_vel_watchdog/test/test.bash ~
+$ bash -xv ~/ros2_ws/src/cmd_vel_watchdog/test/test.bash ~
 ```
 
 ## ライセンス
