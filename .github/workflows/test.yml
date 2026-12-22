@@ -1,0 +1,16 @@
+name: test
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    container: ros:jazzy
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: ros2_ws/src/cmd_vel_watchdog
+      - name: Build and test
+        run: bash -xv ./ros2_ws/src/cmd_vel_watchdog/test/test.bash $GITHUB_WORKSPACE
