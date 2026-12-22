@@ -12,16 +12,19 @@ fi
 pkg_dir="$ws_base/ros2_ws/src/cmd_vel_watchdog"
 ws_dir="$ws_base/ros2_ws"
 
-# 1. ROS 2 環境を読み込んでからビルド
 cd "$ws_dir"
+set +u
 source /opt/ros/jazzy/setup.bash
-colcon build --packages-select cmd_vel_watchdog
-source "$ws_dir/install/setup.bash"
+set -u
 
-# 2. ロジック単体テスト（geometry_msgs が読める状態で実行）
+colcon build --packages-select cmd_vel_watchdog
+
+set +u
+source "$ws_dir/install/setup.bash"
+set -u
+
 PYTHONPATH="$pkg_dir:$PYTHONPATH" python3 -m unittest "$pkg_dir/test/test_logic.py" -v
 
-# 3. launch 起動とトピック確認（タイムアウト付きで終了）
 timeout 10 ros2 launch cmd_vel_watchdog watchdog.launch.py > /tmp/watchdog.log 2>&1 &
 launch_pid=$!
 
