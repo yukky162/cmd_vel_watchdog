@@ -22,18 +22,6 @@ ROS 2 向けの速度指令ウォッチドッグおよびスルーレート制�
 - `test/test.bash`: ビルド・単体テスト・launch 起動確認スクリプト
 - `.github/workflows/test.yml`: GitHub Actions ワークフロー
 
-## インストールとビルド
-
-```bash
-$ mkdir -p ~/ros2_ws/src
-$ cd ~/ros2_ws/src
-$ git clone [https://github.com/yukky162/cmd_vel_watchdog.git](https://github.com/yukky162/cmd_vel_watchdog.git)
-$ cd ~/ros2_ws
-$ source /opt/ros/jazzy/setup.bash
-$ colcon build --packages-select cmd_vel_watchdog
-$ source install/setup.bash
-```
-
 ## 使用方法
 
 ### 起動
