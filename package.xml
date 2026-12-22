@@ -4,7 +4,7 @@
   <name>cmd_vel_watchdog</name>
   <version>0.0.0</version>
   <description>Safety watchdog and slew-rate limiter for /cmd_vel in ROS 2.</description>
-  <maintainer email="yukine@example.com">Yukine Higuchi</maintainer>
+  <maintainer email="s25c1086bg@chibatech.ac.jp">Yukine Higuchi</maintainer>
   <license>BSD-3-Clause</license>
 
   <exec_depend>rclpy</exec_depend>
