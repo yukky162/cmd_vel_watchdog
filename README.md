@@ -32,8 +32,7 @@ $ cd ~/ros2_ws
 $ source /opt/ros/jazzy/setup.bash
 $ colcon build --packages-select cmd_vel_watchdog
 $ source install/setup.bash
-
-
+```
 
 ## 使用方法
 
